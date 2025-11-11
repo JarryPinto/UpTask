@@ -1,0 +1,61 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.modal {
+    position: absolute;
+    background-color: rgb(0, 0, 0, .7);
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    .formulario {
+        max-width: 60rem;
+        background-color: v.$blanco;
+        padding: 2rem;
+        margin: 0 auto; //Para centrarlo horizontalmente
+        transform: translateY(-30rem);
+        transition-property: all;
+        transition-duration: 500ms; //Duracion de la transaccion
+        transition-timing-function: ease-in-out;
+        opacity: 0; //No se mira
+        border-radius: 1rem;
+
+        input[type="text"] {
+            border: 1px solid v.$gris;
+            border-radius: .5rem;
+        } 
+
+        legend {
+            font-size: 1.8rem; //Tamaño de la fuente
+            display: block; //Para poderlo centrar porque el legend tiene un display que no lo deja centrar
+            text-align: center; //Centrarlo
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+
+        .opciones {
+            display: flex; //Para que se pongan uno al lado del otro
+            justify-content: space-between; //Para que se alinien uno a la derecha y el otro a la izquierda
+        }
+        .submit-nueva-tarea {
+            @include m.boton(v.$indigo, v.$blanco);
+        }
+        .cerrar-modal {
+            @include m.boton(v.$naranja, v.$blanco);
+        }
+        
+        &.animar {
+            //Con estas tres lineas, se alinea verticalmente
+            position: relative;
+            top: 50%;
+            transform: translateY(-50%); //Transladar de arriba hacia abajo
+            opacity: 1; //Se mira
+        }
+
+        &.cerrar {
+            transform: translateY(-200%); //Transladar de abajo hacia arriba
+            opacity: 0; //No se mira
+        }
+    }
+}

@@ -1,0 +1,32 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.formulario {
+    margin-top: 5rem;
+
+    .campo {
+        display: flex; //Vertical
+        align-items: center; //para alinearlo verticalmente
+        margin-bottom: 2rem;
+
+        label {
+            flex: 0 0 10rem; //Ni crecera ni se disminuira el tamño del label 
+
+        }
+        input {
+            flex: 1; //para que tome todo el tamaño disponible dentro del contenedor
+            padding: 1rem;
+            border: none;
+            color: v.$negro;
+            //font-weight: 900;
+            background-color: lighten(v.$gris, 40);
+            // background: linear-gradient(to right, v.$cyan 0%, lighten(v.$cyan, 40%) 100%);
+            // &::placeholder {
+            //     color: v.$negro;
+            //     font-weight: 100;
+            // }
+        }
+        
+    }
+
+}

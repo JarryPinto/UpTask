@@ -1,0 +1,41 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.no-proyectos {
+
+    a {
+        color: v.$indigo;
+    }
+}
+
+.listado-proyectos {
+    list-style: none; //Para eliminar las viñetas del ul
+    padding: 0;
+    margin-top: 3rem;
+
+    @include m.grid(1, 2rem); //Para telefonos
+    @include m.tablet {
+        @include m.grid(2, 2rem); //Para tablets
+    }
+    @include m.desktop {
+        @include m.grid(3, 2rem); //Para escritorio
+    }
+
+    .proyecto {
+        background-color: lighten(v.$indigo, 5%);
+        min-height: 10rem; //Altura minima
+        display: flex;
+        align-items: center; //Para que este centrado el contenido dentro del contenedor
+        padding: 2rem; //Los poneun poco mas hacia adentro
+        line-height: 2; //tener mas separacion en el caso de tener mas de una linea de texto
+        border-radius: .5rem;
+
+        &:hover {
+            background-color: darken(v.$indigo, 5%);
+        }
+
+        a {
+            color: v.$blanco;
+        }
+    }
+}

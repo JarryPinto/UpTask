@@ -1,0 +1,59 @@
+@use 'base/variables' as v;
+
+/** Media Queries **/
+@mixin telefono {
+    @media (min-width: v.$telefono) {
+        @content;
+    }
+}
+@mixin tablet {
+    @media (min-width: v.$tablet) {
+        @content;
+    }
+}
+@mixin desktop {
+    @media (min-width: v.$desktop) {
+        @content;
+    }
+}
+
+
+@mixin boton($bgColor, $colorTexto) {
+    background-color: $bgColor;
+    padding: 1.5rem 4rem;
+    color: $colorTexto;
+    font-size: 1.6rem;
+    display: inline-block;
+    font-weight: 700;
+    border: none;
+    transition-property: background-color;
+    transition-duration: .3s;
+    text-align: center;
+    display: block;
+    width: 100%;
+    @include tablet {
+        width: auto;
+    }
+    &:hover {
+        background-color: darken( $bgColor, 10% );
+        cursor: pointer;
+    }
+}
+
+@mixin grid($columnas, $espaciado ) {
+    display: grid;
+    gap: $espaciado;
+    grid-template-columns: repeat($columnas, 1fr);
+}
+
+@mixin textoDegradado($colorPrimario) {
+    background: linear-gradient(to right, $colorPrimario 0%, lighten($colorPrimario, 30%) 100%); //Degradado lineal, (hacia la derecha, que inicie en el 0% y al 100% se aclare un 30%)
+    color: transparent;
+    background-clip: text; //Para que el color del background se le aplique al texto
+    text-align: center; //Centrar horizontalmente
+    font-size: 7rem; //Letra mas grande
+
+    @include tablet {
+        font-size: 10rem;
+    }
+}

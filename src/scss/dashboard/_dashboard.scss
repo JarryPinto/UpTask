@@ -1,0 +1,45 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.dashboard {
+    background-color: v.$grisClaro;
+
+    @include m.tablet {
+        display: flex; //Para que se coloque uno al lado del otro
+        height: 100vh; //vh quiere decir viewport height (Altura de la pantalla) 100 quiere decir que es toda la pantalla
+    }
+
+    .principal {
+        flex: 1; //Se fuerza para que tome todo el espacio disponible
+        overflow: scroll; 
+    }
+
+    .contenido {
+        padding: 2rem;
+
+        .nombre-pagina {
+            font-size: 3rem;
+            text-align: center;
+        }
+    }
+
+    .formulario {
+        input:not([type="submit"]) {
+            background-color: v.$blanco;
+        }
+
+        input[type="submit"] {
+            @include m.boton(v.$indigo, v.$blanco);
+            padding: 1rem; //Para volver el boton un poco mas pequeño
+            text-transform: uppercase;
+            font-size: 1.4rem;
+        }
+    }
+
+    .enlace {
+        color: v.$indigo;
+        &:hover {
+            color: darken(v.$indigo, 20%);
+        }
+    }
+} 

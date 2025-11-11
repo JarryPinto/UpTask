@@ -1,0 +1,70 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.contenedor-nueva-tarea {
+    display: flex;
+    justify-content: center; //Centrarlo horizontalmente
+
+    .agregar-tarea {
+        @include m.boton(v.$cyan, v.$blanco);
+    }
+}
+
+.listado-tareas {
+    list-style: none;  //Elimina las viñetas del LI
+    padding: 0;
+    margin-top: 3rem;
+
+    .no-tareas {
+        text-align: center;
+    }
+}
+
+.tarea {
+    padding: .5rem 2rem;
+    border-bottom: 2px solid darken(v.$grisClaro, 5%); //Para hacer como una linea gris a bajo de cada tarea
+    margin-bottom: 1rem;
+    display: flex; //Para se pengo un elemento alado del otro
+    justify-content: space-between; //Para que un elemento se ponga en la derecha y el otro en la izquierda
+    align-items: center; //Para centrar los elementos horizontalmente
+    &:last-of-type {
+        border-bottom: none;
+    }
+
+    p {
+        font-size: 1.5rem; //Tamaño de la fuente
+    }
+
+    .opciones {
+        display: flex;
+        gap: .7rem;
+
+        button {
+            border: none;
+            font-size: 1rem;
+            padding: .5rem 1rem;
+            text-transform: uppercase;
+            font-weight: 700; //Gruesor de la fuente
+            border-radius: 1rem;
+            &:hover {
+                cursor: pointer;
+            }
+        }
+
+        //Estados de las tareas
+        .completa {
+            background-color: v.$azul;
+            color: v.$blanco;
+        }
+        .pendiente {
+            background-color: v.$naranja;
+            color: v.$blanco;
+        }
+
+        //Eliminar Tarea
+        .eliminar-tarea {
+            background-color: v.$rojo;
+            color: v.$blanco;
+        }
+    }
+}

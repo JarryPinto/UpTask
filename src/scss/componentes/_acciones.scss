@@ -1,0 +1,21 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.acciones {
+    margin-top: 5rem;
+    @include m.telefono {
+        display: flex; //Uno a lado del otro
+        justify-content: space-between; //Para que se separen a lo largo del espacio disponible a la derecha y a la izquierda
+    }
+    
+    a {
+        color: v.$negro;
+        display: block; //Uno encima del otro
+        text-align: center;
+        margin-bottom: 2rem;
+        &:last-of-type {
+            margin-bottom: 0;
+        }
+    }
+    
+}

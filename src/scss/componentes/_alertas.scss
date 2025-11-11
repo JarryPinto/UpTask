@@ -1,0 +1,22 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.alerta {
+    padding: 1rem 1rem 1rem 2rem;
+    text-transform: uppercase;
+    font-weight: 900; //Grosor de la letra
+    margin: 1rem 0;
+    font-size: 1.2rem; //Tamño de la letra
+    max-width: 80rem; //Ancho de la alerta
+
+    &.error {
+        background-color: lighten(v.$rojo, 60%); //El color es el rojo y lo vamos a aclarar un 60%
+        border-left: .5rem solid v.$rojo; //El borde izquierdo va a tomar un color de rojo con un grosor de 0.5rem
+        color: v.$rojo;
+    }
+    &.exito {
+        background-color: lighten(v.$verde, 60%); //El color es el verde y lo vamos a aclarar un 60%
+        border-left: .5rem solid v.$verde; //El borde izquierdo va a tomar un color de verde con un grosor de 0.5rem
+        color: v.$verde;
+    }
+}

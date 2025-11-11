@@ -1,0 +1,43 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.filtros {
+    background-color: lighten(v.$blanco, 20%);
+    margin-top: 2rem;
+    border-radius: 1rem;
+    padding: 2rem;
+
+    h2{
+        color: v.$indigo;
+        font-size: 2.6rem; //Tamaño de la fuente
+        @include m.tablet {
+            margin: 0;
+        }
+    }
+
+    .filtros-inputs {
+        @include m.tablet {
+            display: flex; //Uno alado del otro
+            align-items: center; //Se centra verticalmente
+            gap: 3rem; //Separacion entre cada uno de ellos
+        }
+    }
+
+    .campo {
+        margin-bottom: 2rem;
+        display: flex;
+        justify-content: space-between; //Uno a la derecha y el otro a la izquierda
+        align-items: center; //Los centra verticalmente
+        gap: .5rem; //separacion entre el label y el input
+
+        @include m.tablet {
+            margin-bottom: 0;
+        }
+    }
+
+    input[type="radio"] {
+        accent-color: v.$indigo; //color del input al darle click
+        width: 1.7rem; //Ancho del input
+        height: 1.7rem; //Altura del input
+    }
+}

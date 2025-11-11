@@ -1,0 +1,110 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.sidebar {
+    // display: none; //No se muestra el sidebar
+    opacity: 0; //Hce el elemento Transparente(deja el espacio vacio)
+    height: 0; //Cuando no este la clase de mostrar
+    overflow: hidden; //Va a estar oculto
+    //background-color: v.$indigo;
+    transition-property: opacity; //De todos los valores que estan aqui, revisa cuando el opacity sea 1
+    transition-duration: 500ms; //Medio segundo
+
+    &.mostrar {
+        //display: block; //Se muestra el contenido
+        opacity: 1; //Le quita lo transparente a el elemento
+        padding: 2rem;
+        height: 100%; //Cuando este la clase de mostrar
+        position: absolute; //Position absolute al document
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgb(0 0 0 / .87);
+        @include m.tablet {
+            display: none; //No se muestra el mostrar
+        }
+    }
+    &.ocultar {
+        opacity: 0;
+    }
+
+    @include m.tablet {
+        //display: block; //Se muestra el sidebar
+        height: 100%;
+        opacity: 1;
+        padding: 2rem;
+        background-color: v.$indigo;
+    }
+
+    .contenedor-sidebar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center; //Alineamos horizontalmente
+
+        h2 {
+            color: v.$blanco;
+            margin: 0;
+            text-align: center;
+        }
+
+        .cerrar-menu {
+            display: flex;
+            justify-content: center;
+            height: 2rem;
+            width: 2rem;
+            img {
+                &:hover {
+                    cursor: pointer;
+                }
+            }
+
+            @include m.tablet {
+                display: none; //En tamaño de tablet ya no se va a ver
+            }
+        }
+    }
+
+    .sidebar-nav {
+        margin-top: v.$separacion;
+        
+        a {
+            color: v.$blanco;
+            display: block; //Se ponen una encima del otro
+            margin-bottom: 2rem;
+            padding: .7rem;
+            transition-property: background-color;
+            transition-duration: 300ms;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 2.2rem; //Tamaño de la letra
+            text-align: center; //centra horizontalmente
+
+            &:hover,
+            &.activo {
+                background-color: darken(v.$indigo, 20%);
+                border-radius: .5rem;
+            }
+
+            @include m.tablet {
+                font-size: 1.2rem; //Tamño de la letra
+                margin-bottom: 1.2rem;
+                text-align: left;
+            }
+        }
+
+    }
+
+    .cerrar-sesion-mobile {
+        margin-top: 10rem;
+
+        .cerrar-sesion {
+            @include m.boton(v.$indigo, v.$blanco);
+        }
+
+        @include m.tablet {
+            display: none; //Lo ocultamos apartir del tamaño de una tablet
+        }
+    }
+
+}
